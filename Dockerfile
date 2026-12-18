@@ -10,4 +10,4 @@ WORKDIR /app
 RUN npm install
 RUN cd backend && npm install && npm run build
 
-CMD sh -c "cloudflared tunnel --no-autoupdate run --token $TUNNEL_TOKEN & node /app/backend/dist/src/main.js"
+CMD sh -c "cloudflared tunnel --no-autoupdate run --token $TUNNEL_TOKEN & cd /app/backend && npx tsx src/main.ts"
